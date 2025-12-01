@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8" />
+  <title>Krav Security</title>
+</head>
+<body>
+  <h1>KRAV SECURITY</h1>
+  <p>Proyecto listo para Vercel.</p>
+  <button onclick="marcar()">Marcar asistencia</button>
+  <script>
+    function marcar(){
+      if(navigator.geolocation){
+        navigator.geolocation.getCurrentPosition(pos=>{
+          alert("Asistencia marcada en: "+pos.coords.latitude+", "+pos.coords.longitude);
+        },err=>alert("Error de GPS"));
+      }else{
+        alert("GPS no soportado");
+      }
+    }
+  </script>
+</body>
+</html>
